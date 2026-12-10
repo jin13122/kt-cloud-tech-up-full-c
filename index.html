@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kt cloud 풀스택 | kt cloud TECH UP</title>
+  <meta name="description" content="프론트엔드와 백엔드 모두 다루는 개발 전문가 과정 - kt cloud TECH UP 풀스택 교육 안내 및 상담 신청" />
+  <!-- Pretendard & Plus Jakarta Sans Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    body {
+      color: #0f172a;
+      background-color: #f3f7ff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-bg-mesh {
+      background-color: #f4f8ff;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(16, 185, 129, 0.18) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(37, 99, 235, 0.2) 0px, transparent 52%),
+        radial-gradient(at 52% 88%, rgba(14, 165, 233, 0.16) 0px, transparent 52%),
+        radial-gradient(at 80% 75%, rgba(99, 102, 241, 0.12) 0px, transparent 45%);
+    }
+
+    .tech-grid-pattern {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+    }
+
+    .logo-blend {
+      mix-blend-mode: multiply;
+      object-fit: contain;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition:
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .bento-card {
+      transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.2s ease,
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bento-card:hover,
+    .reveal.active.bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 20px 35px -10px rgba(37, 99, 235, 0.14),
+        0 8px 16px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    @keyframes marquee-left {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .mentor-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-left 65s linear infinite;
+      will-change: transform;
+    }
+
+    .mentor-marquee-viewport:hover .mentor-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bento-card, .bento-card:hover { transition: none; transform: none; }
+      .mentor-marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f3f7ff] text-slate-900">
+
+  <!-- 상단 고정 네비게이션 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-blue-100/90 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-8">
+      <!-- 왼쪽 상단 로고 -->
+      <a href="#" class="flex items-center shrink-0 whitespace-nowrap py-1 rounded-lg" aria-label="kt cloud TECH UP 홈">
+        <img
+          src="https://postfiles.pstatic.net/MjAyNjEyMDRfMTE5/MDAxNzk2MzQ5MjY0Njg4.pCXAUKi5scxO3Z0h9lYMS0olPF1Ps6cozPd6iu0hkTQg.MHErDxSAAqfOdYfHyB2KiSYXTC-dsUR69l6iHQvNJskg.PNG/%EC%BC%80%EC%9D%B4%ED%8B%B0_%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C_%ED%85%8C%ED%81%AC_%EC%97%85_%EB%A1%9C%EA%B3%A0.png?type=w773"
+          alt="kt cloud TECH UP"
+          referrerpolicy="no-referrer"
+          class="h-8 sm:h-10 w-auto logo-blend transition-transform duration-200 hover:scale-[1.02]"
+          onerror="this.outerHTML='<span class=\'font-extrabold text-xl tracking-tight text-slate-900 whitespace-nowrap\'>kt cloud <span class=\'text-blue-600\'>TECH UP</span></span>'"
+        />
+      </a>
+
+      <!-- 중앙 메뉴 링크 -->
+      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#overview" class="hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">과정개요</a>
+        <a href="#benefits" class="hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">수강혜택</a>
+        <a href="#curriculum" class="hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">커리큘럼</a>
+        <a href="#mentors" class="hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">멘토 라인업</a>
+        <a href="#projects" class="hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">팀 프로젝트</a>
+      </nav>
+
+      <!-- 우측 상담신청 버튼 -->
+      <div class="flex items-center shrink-0">
+        <a
+          href="#apply"
+          class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm shadow-blue-600/20 hover:shadow-md hover:shadow-blue-600/25 transition-all inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
+          <span>상담신청</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 메인 배너 (Hero Section) -->
+    <section class="relative hero-bg-mesh tech-grid-pattern pt-14 pb-16 sm:pt-24 sm:pb-24 border-b border-blue-100/80 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center reveal active">
+        <p class="text-sm sm:text-base font-bold text-blue-600 mb-4 tracking-tight">kt cloud TECH UP</p>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2] mb-6 mx-auto max-w-3xl" style="text-wrap: balance;">
+          kt cloud
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500">
+            풀스택
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-600 font-medium max-w-2xl mx-auto mb-5 leading-relaxed">
+          프론트엔드와 백엔드 모두 다루는 개발 전문가 과정
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm sm:text-base font-semibold text-blue-700 mb-10">
+          <span>#React</span>
+          <span class="text-blue-300" aria-hidden="true">·</span>
+          <span>#Java</span>
+          <span class="text-blue-300" aria-hidden="true">·</span>
+          <span>#Spring</span>
+          <span class="text-blue-300" aria-hidden="true">·</span>
+          <span>#아키텍처 설계</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="#apply"
+            class="w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+          >
+            <span>지금 바로 상담 신청하기</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a
+            href="#curriculum"
+            class="w-full sm:w-auto bg-white/90 hover:bg-white text-slate-800 border border-blue-200/80 font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-sm transition-all inline-flex items-center justify-center whitespace-nowrap shrink-0"
+          >
+            커리큘럼 살펴보기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 교육 개요 섹션 (동일한 크기의 2x2 Bento Grid) -->
+    <section id="overview" class="py-14 sm:py-20 bg-gradient-to-b from-[#edf4ff] via-[#f2f7ff] to-[#eaf6ff] border-b border-blue-100/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 교육 일정 -->
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 shadow-sm bento-card reveal flex items-center gap-5 min-h-[124px]">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+              <i data-lucide="calendar" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-400 mb-1.5">교육 일정</p>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">
+                26. 12. 31. (목) ~ 27. 07. 16. (금)
+              </p>
+            </div>
+          </div>
+
+          <!-- 모집 인원 -->
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 shadow-sm bento-card reveal flex items-center gap-5 min-h-[124px]">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 mb-1.5">모집 인원</p>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">50명</p>
+            </div>
+          </div>
+
+          <!-- 교육 방법 -->
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 shadow-sm bento-card reveal flex items-center gap-5 min-h-[124px]">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-sky-500/20">
+              <i data-lucide="monitor-play" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 mb-1.5">교육 방법</p>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-900">온라인 / 비대면 실시간</p>
+            </div>
+          </div>
+
+          <!-- 교육비 -->
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 shadow-sm bento-card reveal flex items-center gap-5 min-h-[124px]">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
+              <i data-lucide="credit-card" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 mb-1">교육비</p>
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <span class="text-sm sm:text-base font-bold text-slate-400 line-through decoration-rose-500/70 tabular-nums">18,566,400원</span>
+                <span class="text-lg sm:text-xl font-extrabold text-emerald-600 tabular-nums">자비부담금 600,000원</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 수강생 특별 혜택 섹션 -->
+    <section id="benefits" class="py-16 sm:py-24 bg-gradient-to-br from-sky-50 via-blue-50/70 to-emerald-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SPECIAL BENEFITS</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            수강생 특별 혜택
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            오직 kt cloud TECH UP에서만 누릴 수 있는 압도적인 지원
+          </p>
+        </div>
+
+        <!-- 혜택 그룹 1 -->
+        <div class="mb-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-blue-200/70 pb-4 mb-7 reveal">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              <span class="text-blue-600 mr-2 tabular-nums">01.</span>목표를 현실로 만드는 맞춤형 커리어 지원
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">kt cloud 현직자 멘토링</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">현직 전문가와의 1:1 혹은 그룹 멘토링을 통해 실무 경험과 진로 방향에 대한 깊이 있는 인사이트를 얻습니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">TECH UP 연합 해커톤</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">TECH UP의 훈련생들이 모여 아이디어를 구체화하고 팀워크로 완성하며 실전 같은 프로젝트 경험을 쌓는 대규모 해커톤입니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">kt cloud 현직자 특강</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">업계 전문가들이 직접 전하는 생생한 현장 사례와 노하우를 통해 최신 기술 동향과 직무 역량을 배울 수 있습니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="file-code-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">kt cloud 현직자 코드리뷰</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">현업 개발자에게 코드 품질과 구조에 대한 피드백을 받아 실무 수준의 개발 역량을 빠르게 성장시킬 수 있습니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">실전 경험으로 쌓는 취업 경쟁력</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">프로젝트 기반의 실전 커리큘럼과 현직자 피드백을 통해 실무 역량을 쌓으며, 취업 시장에서 경쟁력 있는 포트폴리오와 역량을 갖출 수 있습니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">이력서, 포트폴리오 컨설팅</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">체계적인 피드백을 통해 직무에 맞는 이력서와 포트폴리오를 완성도 있게 준비할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 혜택 그룹 2 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-emerald-200/70 pb-4 mb-7 reveal">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              <span class="text-emerald-600 mr-2 tabular-nums">02.</span>학습을 돕는 지원부터 성장을 이끄는 혜택까지
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">오프라인 교육장</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">오프라인 협업으로 몰입도 200% 실전 같은 팀 프로젝트가 펼쳐집니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">메타버스 교육장</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">현실을 뛰어넘는 메타버스 기반 몰입형 학습 경험을 제공합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="coffee" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">네트워킹 파티</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">혼자가 아닌 연결의 힘으로 성장의 속도를 높이세요.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="server" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">프로젝트 맞춤형 실습 인프라 지원</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">클라우드 실습 및 과제 수행에 필요한 최적의 구동 환경과 리소스를 제공합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">생성형 AI 도구 지원</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">AI와 함께라면 학습이 더 빠르고 똑똑해집니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">인프런 강의 및 전문 도서 지원</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">1개월 간 인프런 강의를 무제한으로 수강하실 수 있으며, 성장을 위한 전문 서적을 지원합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="target" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">직군별 실전 역량 테스트 지원</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">각 직군별 맞춤형 모의 테스트(코딩 테스트, 실무 과제 등)를 통해 실력을 검증하고 한 단계 도약하세요. (※ 개발 직군은 모의 코딩 테스트 지원)</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="coins" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">훈련 장려금 제공</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">성장의 밑거름으로 월 최대 300,000원의 훈련장려금이 지급됩니다.</p>
+            </div>
+            <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="laptop" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">고성능 실무용 노트북 대여</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">기기 성능 걱정 없이 교육에만 몰입할 수 있도록, 프로젝트 수행에 최적화된 고사양 노트북 대여 서비스를 제공합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 커리큘럼 섹션 -->
+    <section id="curriculum" class="py-16 sm:py-24 bg-gradient-to-b from-[#f3f6ff] via-[#eef3ff] to-[#e9f1ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <p class="text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">CURRICULUM</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            체계적인 커리큘럼
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            기초부터 실무 프로젝트, 취업까지 완벽하게 대비하는 과정
+          </p>
+        </div>
+
+        <!-- 커리큘럼 탭 -->
+        <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-4 mb-6 reveal">
+          <button type="button" onclick="selectCurriculum('all')" data-curr-tab="all" class="curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-500/20">전체 커리큘럼</button>
+          <button type="button" onclick="selectCurriculum('core')" data-curr-tab="core" class="curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">1. 핵심 직무 역량</button>
+          <button type="button" onclick="selectCurriculum('trend')" data-curr-tab="trend" class="curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">2. 트렌드 &amp; 신기술</button>
+          <button type="button" onclick="selectCurriculum('project')" data-curr-tab="project" class="curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">3. 실전 프로젝트</button>
+          <button type="button" onclick="selectCurriculum('career')" data-curr-tab="career" class="curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300">4. 취업 지원 &amp; 커리어</button>
+        </div>
+
+        <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- STEP 01 -->
+          <div data-curr-card="core" class="curr-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <h3 class="text-xl font-extrabold text-slate-900">1. 핵심 직무 역량</h3>
+              <span class="text-xs font-extrabold text-blue-600 tabular-nums">STEP 01</span>
+            </div>
+            <ul class="space-y-3">
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>React 기반 UI 및 상태 관리</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Node.js REST API 개발</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Spring MVC 및 JPA 활용</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>동기/비동기 병렬 처리 설계</span></li>
+            </ul>
+          </div>
+
+          <!-- STEP 02 -->
+          <div data-curr-card="trend" class="curr-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <h3 class="text-xl font-extrabold text-slate-900">2. 트렌드 &amp; 신기술</h3>
+              <span class="text-xs font-extrabold text-blue-600 tabular-nums">STEP 02</span>
+            </div>
+            <ul class="space-y-3">
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>AI 기반 코드 보조 및 연동</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Next.js SSR과 MSA 설계</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Serverless 아키텍처 도입</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>CI/CD 파이프라인 무중단 배포</span></li>
+            </ul>
+          </div>
+
+          <!-- STEP 03 -->
+          <div data-curr-card="project" class="curr-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <h3 class="text-xl font-extrabold text-slate-900">3. 실전 프로젝트</h3>
+              <span class="text-xs font-extrabold text-blue-600 tabular-nums">STEP 03</span>
+            </div>
+            <ul class="space-y-3">
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>프론트·백·클라우드 통합 개발</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>AI 연동 복합 풀스택 서비스</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>타 직무 협업 실무 통합 개발</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>창의적 문제 해결 해커톤 참여</span></li>
+            </ul>
+          </div>
+
+          <!-- STEP 04 -->
+          <div data-curr-card="career" class="curr-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <h3 class="text-xl font-extrabold text-slate-900">4. 취업 지원 &amp; 커리어</h3>
+              <span class="text-xs font-extrabold text-blue-600 tabular-nums">STEP 04</span>
+            </div>
+            <ul class="space-y-3">
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>포트폴리오 기획 및 구성</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>이력서 작성 및 자기 PR</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>취업 준비 역량 테스트 대비</span></li>
+              <li class="bg-slate-50/90 border border-slate-200/70 px-4 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>kt cloud 현직자 특강 및 커리어 성장 전략</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 멘토 라인업 섹션 (왼쪽 자동 회전) -->
+    <section id="mentors" class="py-16 sm:py-24 bg-gradient-to-r from-sky-50/90 via-indigo-50/60 to-emerald-50/80 border-b border-blue-100/80 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-10 reveal text-center">
+        <p class="text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">MENTOR LINEUP</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight" style="text-wrap: balance;">
+          기술과 경험을 전할 <span class="text-blue-600">멘토 라인업</span>
+        </h2>
+      </div>
+
+      <div class="mentor-marquee-viewport relative w-full overflow-hidden reveal">
+        <div aria-hidden="true" class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-sky-50/90 to-transparent z-10"></div>
+        <div aria-hidden="true" class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-emerald-50/80 to-transparent z-10"></div>
+        <div id="mentor-track" class="mentor-marquee-track gap-5 px-4"></div>
+      </div>
+    </section>
+
+    <!-- WARM UP DAY 섹션 -->
+    <section id="warmup" class="py-16 sm:py-24 bg-gradient-to-b from-[#eef3ff] to-[#f4f7ff] border-b border-blue-100/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <p class="text-xs font-extrabold tracking-widest text-indigo-600 uppercase mb-2">NETWORKING &amp; ONBOARDING</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">WARM UP DAY</h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            과정 시작 전, 챌린저 간 연결감과 팀 분위기를 만드는 네트워킹
+          </p>
+        </div>
+        <div class="relative w-full overflow-hidden rounded-3xl shadow-xl shadow-blue-900/10 border border-blue-100 bg-slate-900 aspect-video reveal">
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/bo9IgI0sPpE"
+            title="WARM UP DAY"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 팀 프로젝트 섹션 -->
+    <section id="projects" class="py-16 sm:py-24 bg-gradient-to-br from-emerald-50/70 via-sky-50/80 to-blue-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">TEAM PROJECT</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            조직 문화까지 체득하는 대규모 팀 프로젝트
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            실제 스타트업 환경을 그대로 재현한 실전 프로젝트
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 tabular-nums">01</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">함께라서 가능한 스타트업 경험</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              TECH UP은 서로 다른 직군의 대규모 인원이 모여 하나의 팀으로 협업합니다. 기획, 디자인, 개발 등 전 직군이 스타트업 환경을 재현하며 실전을 경험합니다.
+            </p>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="building-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 tabular-nums">02</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">성장하는 스타트업의 팀 사이즈</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              대규모 팀은 소통은 가능하지만 체계 없이는 운영이 어려운 규모입니다. 역할을 나누고 협업하며 실제 조직 운영을 그대로 체험합니다.
+            </p>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="target" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 tabular-nums">03</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">실무 수준의 협업 난이도 체험</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              여러 기능을 동시에 개발하고 직군 간 종속성을 조율합니다. 단일 코드베이스에서 대규모 인원이 버전 관리하며 QA까지 수행해 협업을 익힙니다.
+            </p>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-7 sm:p-8 border border-blue-100/90 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 tabular-nums">04</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">6개월 후, 달라진 당신</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              대규모 협업 프로젝트와 다양한 네트워크를 확보합니다. 스타트업 문화와 프로세스를 익히며 복잡한 프로젝트를 완수하는 힘을 기릅니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 상담 신청 섹션 -->
+    <section id="apply" class="py-16 sm:py-24 bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-12 items-stretch">
+          <!-- 왼쪽 안내 영역 -->
+          <div class="lg:w-1/2 flex flex-col justify-center reveal">
+            <h2 class="text-3xl sm:text-5xl font-extrabold mb-6 leading-tight text-white" style="text-wrap: balance;">
+              지금 바로<br />
+              풀스택 개발자로<br />
+              시작하세요.
+            </h2>
+            <p class="text-blue-100 mb-10 text-base sm:text-lg font-medium leading-relaxed">
+              국비지원 자격 여부부터 취업 및 교육과정까지<br />
+              <span class="underline underline-offset-4 text-white font-bold">무료로 상담해드립니다.</span>
+            </p>
+
+            <div class="space-y-4">
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4">
+                <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shrink-0 text-blue-600">
+                  <i data-lucide="calendar" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-blue-100 font-semibold mb-0.5">교육일정</p>
+                  <p class="text-base sm:text-lg font-bold text-white tabular-nums sm:whitespace-nowrap">
+                    26. 12. 31. (목) ~ 27. 07. 31. (화)
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4">
+                <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shrink-0 text-blue-600">
+                  <i data-lucide="laptop" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-blue-100 font-semibold mb-0.5">교육방식</p>
+                  <p class="text-base sm:text-lg font-bold text-white">비대면 실시간 온라인강의</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-8 font-bold text-lg text-white">여러분의 꿈을 응원합니다!</p>
+          </div>
+
+          <!-- 오른쪽 상담 신청 폼 -->
+          <div class="lg:w-1/2 w-full reveal">
+            <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-2xl shadow-slate-900/20 text-slate-900 h-full">
+              <h3 class="text-2xl font-extrabold mb-6 text-slate-900">
+                kt cloud 풀스택 상담신청
+              </h3>
+
+              <!-- 신청 완료 화면 -->
+              <div id="success-message" class="hidden text-center py-16">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                  <i data-lucide="check" class="w-10 h-10"></i>
+                </div>
+                <h4 class="text-2xl font-extrabold text-slate-900 mb-3">상담 신청이 완료되었습니다!</h4>
+                <p class="text-slate-600 font-medium mb-8">빠른 시일 내에 기재해주신 연락처로 안내해 드리겠습니다.</p>
+                <button
+                  type="button"
+                  onclick="resetConsultForm()"
+                  class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-colors"
+                >
+                  추가 문의하기
+                </button>
+              </div>
+
+              <!-- 폼 -->
+              <form id="consult-form" class="space-y-4">
+                <input type="hidden" name="_form_id" value="4b438c9e6800930ddc86ef7df001d346" />
+
+                <div>
+                  <label for="course" class="block text-sm font-bold text-slate-700 mb-1.5">과정명</label>
+                  <input
+                    id="course"
+                    type="text"
+                    name="course"
+                    value="kt cloud 풀스택"
+                    readonly
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 font-medium focus:outline-none"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="name" class="block text-sm font-bold text-slate-700 mb-1.5">이름</label>
+                    <input
+                      id="name"
+                      type="text"
+                      name="name"
+                      placeholder="홍길동"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    />
+                  </div>
+                  <div>
+                    <label for="birth_year" class="block text-sm font-bold text-slate-700 mb-1.5">생년</label>
+                    <input
+                      id="birth_year"
+                      type="text"
+                      name="birth_year"
+                      placeholder="예: 97년생"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-bold text-slate-700 mb-1.5">연락처</label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="010-0000-0000"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                  />
+                </div>
+
+                <div>
+                  <span class="block text-sm font-bold text-slate-700 mb-2">교육목적</span>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <label class="purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold text-slate-700">
+                      <input type="radio" name="purpose" value="취업/이직" class="sr-only" required />
+                      <span>취업/이직</span>
+                    </label>
+                    <label class="purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold text-slate-700">
+                      <input type="radio" name="purpose" value="자기개발" class="sr-only" />
+                      <span>자기개발</span>
+                    </label>
+                    <label class="purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold text-slate-700">
+                      <input type="radio" name="purpose" value="창업" class="sr-only" />
+                      <span>창업</span>
+                    </label>
+                    <label class="purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold text-slate-700">
+                      <input type="radio" name="purpose" value="기타" class="sr-only" />
+                      <span>기타</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-bold text-slate-700 mb-1.5">문의내용</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="3"
+                    placeholder="궁금하신 점을 자유롭게 적어주세요."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="pt-1">
+                  <div class="flex items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <label class="flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="privacy_consent"
+                        required
+                        class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-600"
+                      />
+                      <span class="ml-2.5 text-sm font-bold text-slate-700">개인정보 수집 및 이용에 동의합니다. (필수)</span>
+                    </label>
+                    <button
+                      type="button"
+                      onclick="togglePrivacy()"
+                      id="privacy-toggle-btn"
+                      class="text-xs font-semibold text-slate-600 bg-slate-200/80 px-2.5 py-1.5 rounded-lg hover:bg-slate-300/80 transition shrink-0 whitespace-nowrap"
+                    >
+                      자세히보기 ▼
+                    </button>
+                  </div>
+                  <div id="privacy-content" class="hidden mt-2 p-3.5 bg-slate-100 rounded-xl text-xs text-slate-600 leading-relaxed border border-slate-200">
+                    kt cloud TECH UP 실시간온라인문의 신청을 위해 다음과 같이 개인정보 수집 및 이용합니다.<br />
+                    - 수집목적 : 온라인문의<br />
+                    - 수집항목 : 이름, 생년, 연락처, 교육목적, 문의내용<br />
+                    - 보유기간 : 60일
+                  </div>
+                </div>
+
+                <p id="form-error" role="alert" class="hidden text-sm font-semibold text-rose-600"></p>
+
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-4 rounded-xl font-extrabold text-base sm:text-lg shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center mt-2"
+                >
+                  상담 신청하기
+                </button>
+                <p class="text-center text-xs text-slate-400 mt-2">개인정보는 상담 목적으로만 사용되며 안전하게 보호됩니다.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-[#f4f8ff] border-t border-blue-100 py-10 text-xs sm:text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+        <div class="text-left">
+          <p class="font-semibold text-slate-700">
+            TECH UP은 kt cloud가 만든 디지털 실무 인재 육성 프로그램 입니다.
+          </p>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="font-semibold text-slate-600">
+            홈페이지운영/담당자: 이준호
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-blue-200/70 mt-6 pt-6 text-center text-slate-400 text-xs">
+        Copyright© 2025 kt cloud corp. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 인터랙션 스크립트 -->
+  <script>
+    // 1. 멘토 라인업 데이터 렌더링 (무한 왼쪽 루프)
+    const mentors = [
+      {
+        headline: '사용자 중심의 프로덕트 디자인, 제품의 가치를 현실로',
+        message: '사용자 중심의 시각으로 제품 가치를 실현하고, 비즈니스 목표를 달성하는 방법을 배웁니다. 실무 기반의 제품 경험 디자인 역량을 쌓을 수 있습니다. 제품 경험 디자인으로 비즈니스 성공을 함께 만들어가길 기대합니다.',
+        name: '김정애',
+        team: 'UI/UX팀',
+        role: 'kt cloud 프로덕트 디자이너'
+      },
+      {
+        headline: '클라우드 인프라 역량은 필수적인 기술',
+        message: 'kt cloud의 인프라 과정은 다양한 서비스와 플랫폼을 탑재하기 위한 기반 인프라의 설계, 관리, 최적화에 이르기까지 체계적인 지식과 실무 경험을 제공합니다. 수료생들이 클라우드 인프라 분야에서 인정받는 전문가로 성장하길 기대합니다.',
+        name: '이운영',
+        team: 'Cloud컨설팅팀',
+        role: 'kt cloud 클라우드 네이티브'
+      },
+      {
+        headline: '디지털 기반을 설계하고 구축할 클라우드 건축가 모집',
+        message: 'kt cloud의 15년 이상 축적된 데이터센터 운영 노하우를 바탕으로 설계된 이 과정은 실무에 즉시 투입 가능한 인프라 전문가를 양성합니다. 가상화 기술, 네트워크 구성, 스토리지 최적화부터 인프라 자동화, 모니터링 시스템 구축까지 클라우드 인프라의 A부터 Z까지 마스터하게 됩니다. 고객의 비즈니스가 안정적으로 성장할 수 있는 토대를 마련하는 클라우드 인프라 전문가로 성장하길 기대합니다.',
+        name: '이정택',
+        team: 'Cloud컨설팅팀',
+        role: 'kt cloud 클라우드 인프라'
+      },
+      {
+        headline: '사용자의 사용성을 고려한 프론트엔드 개발자',
+        message: 'kt cloud의 프론트엔드 개발 과정은 React, Next.js, TypeScript 등 최신 기술 스택을 바탕으로, 사용성 높은 애플리케이션을 만드는 기술을 다룹니다. UI/UX를 고려한 직관적인 인터페이스를 구현하며, 보이는 화면을 넘어 고객에게 실질적인 가치를 전하는 프론트엔드 개발자로 성장하시길 바랍니다.',
+        name: '송재희',
+        team: 'UI/UX팀',
+        role: 'kt cloud 프론트엔드'
+      },
+      {
+        headline: '데이터, 인프라, 서비스 환경까지 고려하는 AI',
+        message: '생성형 AI는 모델만 이해하는 것이 아니라 데이터, 인프라, 그리고 실제 서비스 환경까지 함께 고민해야 제대로 활용할 수 있습니다. 저도 같은 고민을 하고 있는 입장에서, 여러분과 함께 답을 찾아가는 시간이 되면 좋겠습니다.',
+        name: '부대권',
+        team: 'AI플랫폼팀',
+        role: 'kt cloud 생성형 AI'
+      },
+      {
+        headline: '상품 기획은 시장성과 더불어 원가·수익성 분석이 필수',
+        message: '이번 과정은 실제 프로젝트를 통해 이 과정을 직접 경험할 수 있는 기회를 제공합니다. 저는 멘토로서 현업에서의 경험과 고민을 함께 나누고자 합니다. 학습자들이 실무 감각을 키우며 자신만의 문제 해결 방식을 찾아가길 기대합니다. 이를 통해 더 넓은 시야를 가진 프로덕트 매니저로 성장하길 바랍니다.',
+        name: '최영화',
+        team: '상품기획팀',
+        role: 'kt cloud 프로덕트 매니지먼트'
+      },
+      {
+        headline: '현대 IT의 성공은 클라우드 네이티브 기술에서 시작',
+        message: 'kt cloud의 클라우드 네이티브 과정은 컨테이너 기반 개발, Kubernetes와 같은 필수 기술들을 다루며 더 민첩하고 효율적인 아키텍처를 설계하는 데 중점을 둡니다. 학습자들이 클라우드 환경에서 최고의 성과를 내기를 바랍니다.',
+        name: '송재경',
+        team: 'Cloud컨설팅팀',
+        role: 'kt cloud 클라우드 네이티브'
+      },
+      {
+        headline: '클라우드 컴퓨팅이 산업 혁신의 중심',
+        message: 'kt cloud의 인프라 과정은 멀티/하이브리드 클라우드 설계, 관리, 최적화에 이르기까지 체계적인 지식과 실무 경험을 제공합니다. 수료생들이 클라우드 인프라 분야에서 인정받는 전문가로 성장하길 기대합니다.',
+        name: '윤민상',
+        team: 'Cloud컨설팅팀',
+        role: 'kt cloud 클라우드 인프라'
+      },
+      {
+        headline: '비즈니스 가치를 전달하는 가장 앞선 영역',
+        message: '프론트엔드 개발은 단순히 화면을 만드는 기술을 넘어, 사용자 경험을 실현하고 비즈니스 가치를 전달하는 가장 앞선 영역입니다. 이번 교육과정은 처음 웹 개발을 배우는 입문자들이 기초부터 탄탄하게 다질 수 있도록 설계되었습니다. 이 과정을 마친 후 여러분은 단순한 "코딩 기술자"가 아니라, 문제를 분석하고 해결책을 제시할 수 있는 프론트엔드 개발자로서 성장하길 응원합니다.',
+        name: '김소현',
+        team: 'UI/UX팀',
+        role: 'kt cloud 프론트엔드'
+      },
+      {
+        headline: '누구나 도전할 수 있는 보안 전문가',
+        message: '누구나 보안 전문가로 성장할 수 있습니다. 현장의 생생한 경험과 커리어 전략을 통해 그 길을 함께 열어갑시다.',
+        name: '배성진',
+        team: '보안아키텍처팀',
+        role: 'kt cloud 사이버 보안'
+      }
+    ];
+
+    const mentorTrack = document.getElementById('mentor-track');
+    [...mentors, ...mentors].forEach((m) => {
+      const card = document.createElement('article');
+      card.className = 'w-[330px] sm:w-[400px] shrink-0 bg-white/95 border border-blue-100/90 rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-blue-300/80 hover:shadow-lg hover:shadow-blue-600/10 transition-all';
+      card.innerHTML = `
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${m.headline}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">${m.message}</p>
+        </div>
+        <div class="border-t border-slate-100 pt-4">
+          <p class="text-base font-extrabold text-slate-900">${m.name}</p>
+          <p class="text-xs sm:text-sm font-semibold text-blue-600 mt-0.5">
+            ${m.team} <span class="text-slate-300 mx-1">|</span> ${m.role}
+          </p>
+        </div>
+      `;
+      mentorTrack.appendChild(card);
+    });
+
+    // 2. Lucide 아이콘 초기화
+    lucide.createIcons();
+
+    // 3. 양방향 스크롤 애니메이션 (스크롤 올리고 내릴 때마다 나타남/사라짐)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        } else {
+          entry.target.classList.remove('active');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 4. 커리큘럼 탭 전환
+    function selectCurriculum(tab) {
+      const tabs = document.querySelectorAll('.curr-tab');
+      const cards = document.querySelectorAll('.curr-card');
+      const grid = document.getElementById('curriculum-grid');
+
+      tabs.forEach((btn) => {
+        if (btn.dataset.currTab === tab) {
+          btn.className = 'curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-500/20';
+        } else {
+          btn.className = 'curr-tab shrink-0 px-5 py-2.5 rounded-2xl font-bold text-sm transition-all whitespace-nowrap bg-white/90 text-slate-600 border border-blue-100 hover:border-blue-300';
+        }
+      });
+
+      if (tab === 'all') {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+      } else {
+        grid.className = 'grid grid-cols-1 max-w-3xl mx-auto gap-6';
+      }
+
+      cards.forEach((card) => {
+        if (tab === 'all' || card.dataset.currCard === tab) {
+          card.classList.remove('hidden');
+          card.classList.add('active');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 5. 교육목적 라디오 버튼 선택 스타일
+    document.querySelectorAll('input[name="purpose"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.purpose-option').forEach((label) => {
+          const input = label.querySelector('input');
+          if (input.checked) {
+            label.className = 'purpose-option flex items-center justify-center px-3 py-3 border border-blue-600 bg-blue-50 text-blue-700 rounded-xl cursor-pointer transition text-sm font-semibold';
+          } else {
+            label.className = 'purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 text-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold';
+          }
+        });
+      });
+    });
+
+    // 6. 개인정보 동의 상세보기 토글
+    function togglePrivacy() {
+      const content = document.getElementById('privacy-content');
+      const btn = document.getElementById('privacy-toggle-btn');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        btn.innerText = '자세히보기 ▲';
+      } else {
+        content.classList.add('hidden');
+        btn.innerText = '자세히보기 ▼';
+      }
+    }
+
+    // 7. 폼 초기화
+    function resetConsultForm() {
+      const form = document.getElementById('consult-form');
+      form.reset();
+      document.querySelectorAll('.purpose-option').forEach((label) => {
+        label.className = 'purpose-option flex items-center justify-center px-3 py-3 border border-slate-300 text-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 transition text-sm font-semibold';
+      });
+      document.getElementById('success-message').classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+
+    // 8. 폼 전송
+    document.getElementById('consult-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const errorEl = document.getElementById('form-error');
+      errorEl.classList.add('hidden');
+
+      const phoneVal = form.phone.value.replace(/[^0-9]/g, '');
+      if (phoneVal.length < 9) {
+        errorEl.textContent = '올바른 연락처 번호를 입력해주세요.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const formData = new FormData(form);
+      form.classList.add('hidden');
+      document.getElementById('success-message').classList.remove('hidden');
+
+      fetch('https://inputhaven.com/api/v1/submit', {
+        method: 'POST',
+        body: formData,
+        keepalive: true
+      }).catch((err) => console.error('Form submission error:', err));
+    });
+  </script>
+</body>
+</html>
